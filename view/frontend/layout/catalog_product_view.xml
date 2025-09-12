@@ -10,8 +10,8 @@
         <css src="ChrisMallory_FreeShippingProgressBar::css/custom.css" rel="stylesheet" type="text/css"/>
     </head>
     <body>
-        <referenceContainer name="cart.summary">
-            <block name="checkout.cart.freeshipping.progress.bar"
+        <referenceContainer name="product.info.main">
+            <block name="product.view.freeshipping.progress.bar"
                    before="checkout.cart.shipping"
                    template="ChrisMallory_FreeShippingProgressBar::cart/freeshipping_progress_bar.phtml"
                    ifconfig="checkout/cart/freeshipping_progress_enable">

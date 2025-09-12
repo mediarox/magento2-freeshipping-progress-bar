@@ -11,49 +11,51 @@ use Magento\Framework\View\Element\Template;
 /** @var Template $block */
 /** @var ProgressBar $viewModel */
 $viewModel = $block->getData('viewModel');
-
+$shippingTypes = $viewModel->getShippingTypes();
 $shippingLabel = 'FREE SHIPPING';
 
 ?>
-<div class="freeship-progress">
-    <?php if (!$viewModel->isFreeShippingEligible()): ?>
-        <?php
-        $freeshippingProgress = $viewModel->getFreeShippingCompletionPercent();
-        $background = "background: linear-gradient(to right, #00b052 0%, #00b052 "
-            . $freeshippingProgress . "%, lightgreen);";
-        if ($freeshippingProgress > 90) {
-            $background = "background: linear-gradient(to right, #00b052 0%, #00b052 95%, lightgreen);";
-        }
-        ?>
-        <p class="upsell">
-        <?= /* @noEscape */ __(
-            'Add <span class="freeship-price">%1</span> more to get <span class="freeship-bold">%2!</span>',
-            $viewModel->getFormattedPrice($viewModel->getFreeShippingDifference()),
-            $shippingLabel
-        ) ?>
-        </p>
-        <div class="freeship-progress-bar-wrapper">
-            <span class="min"><?= /* @noEscape */ $viewModel->getFormattedPrice(0, 0) ?></span>
-            <div class="freeship-progress-bar">
-                <div class="freeship-progress-bar-bg">
-                    <div class="freeship-progress-bar-fill freeship-progress-bar-progress"
-                         style="width: <?= /* @noEscape */ $viewModel->getFreeShippingCompletionPercent() ?>%;
-                         <?= /* @noEscape */ $background ?>">
+<?php foreach ($shippingTypes as $shippingType): ?>
+    <div class="freeship-progress">
+        <?php if (!$viewModel->isFreeShippingEligible($shippingType)): ?>
+            <?php
+            $freeshippingProgress = $viewModel->getFreeShippingCompletionPercent($shippingType);
+            $background = "background: linear-gradient(to right, #00b052 0%, #00b052 "
+                . $freeshippingProgress . "%, lightgreen);";
+            if ($freeshippingProgress > 90) {
+                $background = "background: linear-gradient(to right, #00b052 0%, #00b052 95%, lightgreen);";
+            }
+            ?>
+            <p class="upsell">
+            <?= /* @noEscape */ __(
+                'Add <span class="freeship-price">%1</span> more to get <span class="freeship-bold">%2!</span>',
+                $viewModel->getFormattedPrice($viewModel->getFreeShippingDifference($shippingType)),
+                $shippingLabel
+            ) ?>
+            </p>
+            <div class="freeship-progress-bar-wrapper">
+                <span class="min"><?= /* @noEscape */ $viewModel->getFormattedPrice(0, 0) ?></span>
+                <div class="freeship-progress-bar">
+                    <div class="freeship-progress-bar-bg">
+                        <div class="freeship-progress-bar-fill freeship-progress-bar-progress"
+                             style="width: <?= /* @noEscape */ $viewModel->getFreeShippingCompletionPercent($shippingType) ?>%;
+                             <?= /* @noEscape */ $background ?>">
+                        </div>
                     </div>
                 </div>
+                <span class="max">
+                    <?= /* @noEscape */ $viewModel->getFormattedPrice($viewModel->getFreeShippingMinValue($shippingType), 0) ?>
+                </span>
             </div>
-            <span class="max">
-                <?= /* @noEscape */ $viewModel->getFormattedPrice($viewModel->getFreeShippingMinValue(), 0) ?>
-            </span>
-        </div>
-    <?php else: ?>
-        <div class="freeship-text">
-            <p>
-                <?= /* @noEscape */ __(
-                    'Your order is eligible for <span class="freeship-bold">%1!</span>',
-                    $shippingLabel
-                ) ?>
-            </p>
-        </div>
-    <?php endif; ?>
-</div>
+        <?php else: ?>
+            <div class="freeship-text">
+                <p>
+                    <?= /* @noEscape */ __(
+                        'Your order is eligible for <span class="freeship-bold">%1!</span>',
+                        $shippingLabel
+                    ) ?>
+                </p>
+            </div>
+        <?php endif; ?>
+    </div>
+<?php endforeach; ?>
